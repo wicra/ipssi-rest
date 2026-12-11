@@ -124,6 +124,11 @@ function createReservation(req, res) {
 
 app.use((err, req, res, next) => res.status(err.status || 500).json({ message: 'requête invalide' }));
 
+app.post('/users', register);
+app.post('/sessions', login);
+app.get('/creneaux', auth, listCreneaux);
+app.post('/reservations', auth, createReservation);
+
 app.listen(3000, () => {
  console.log('http://localhost:3000');
 });
